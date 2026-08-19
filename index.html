@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BABA Restaurant — Durum, Kebab y Brasa Turca en Barcelona</title>
+<meta name="description" content="BABA Restaurant, durum, kebab y brasa turca-árabe en Sant Andreu, Barcelona. Reserva tu mesa, descubre nuestra carta y el plato más recomendado.">
+<meta name="theme-color" content="#171310">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 6c9 8 14 17 14 26a14 14 0 1 1-28 0c0-9 5-18 14-26z' fill='%23c1652f'/%3E%3Cpath d='M32 18v34' stroke='%23f6efe4' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="restaurant.restaurant">
+<meta property="og:title" content="BABA Restaurant — Durum, Kebab y Brasa Turca en Barcelona">
+<meta property="og:description" content="Durum, kebab y platos a la plancha al estilo turco-árabe, en el corazón de Sant Andreu, Barcelona.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=1200&q=80&auto=format&fit=crop">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "BABA Restaurant",
+  "servesCuisine": ["Turkish", "Middle Eastern", "Mediterranean", "Kebab"],
+  "priceRange": "€€",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Carrer de Modest Urgell, 7",
+    "addressLocality": "Sant Andreu de Palomar, Barcelona",
+    "postalCode": "08030",
+    "addressCountry": "ES"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 41.4356856, "longitude": 2.1911833 },
+  "url": "https://maps.app.goo.gl/v7YebEh8EWnN8a3y9"
+}
+</script>
+
+<style>
+/* ---------- Base & tokens ---------- */
+:root{
+  --bg:#171310; --bg-alt:#1f1811; --surface:#241c15; --surface-2:#2c2119;
+  --cream:#f6efe4; --cream-dim:#d9cdb9; --muted:#a99c86;
+  --terracotta:#c1652f; --terracotta-dark:#a44f22; --terracotta-light:#e08a52;
+  --gold:#cda45e; --gold-light:#e6c98a;
+  --olive:#7c8a5a;
+  --line:#3a2e22;
+  --light-bg:#f6efe4; --light-surface:#fffdf9; --ink:#241c15; --ink-soft:#5c4f3e;
+  --radius:16px; --radius-sm:10px; --radius-lg:26px;
+  --shadow:0 20px 50px -20px rgba(0,0,0,.55);
+  --shadow-sm:0 8px 24px -12px rgba(0,0,0,.5);
+  --ease:cubic-bezier(.22,.9,.32,1);
+  --header-h:64px;
+  --container:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55;overflow-x:hidden}
+h1,h2,h3,h4,.serif{font-family:'Cormorant Garamond',Georgia,serif}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:.01em}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font:inherit}
+ul{margin:0;padding:0;list-style:none}
+.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 20px}
+section{padding:76px 0}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--terracotta-light);font-weight:700;margin-bottom:14px}
+.kicker::before{content:"";width:28px;height:1px;background:var(--terracotta-light)}
+.section-head{max-width:640px;margin-bottom:44px}
+.section-head h2{font-size:clamp(2rem,5vw,2.8rem);color:var(--cream)}
+.section-head p{color:var(--cream-dim);margin-top:14px;font-size:1.02rem}
+.light h2{color:var(--ink)}
+.light .section-head p{color:var(--ink-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 28px;border-radius:999px;font-weight:700;font-size:.92rem;letter-spacing:.02em;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s,color .3s;white-space:nowrap}
+.btn-primary{background:linear-gradient(135deg,var(--terracotta-light),var(--terracotta-dark));color:#fff;box-shadow:0 14px 30px -10px rgba(193,101,47,.55)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 38px -12px rgba(193,101,47,.65)}
+.btn-outline{border:1.5px solid rgba(246,239,228,.35);color:var(--cream)}
+.btn-outline:hover{background:rgba(246,239,228,.08);transform:translateY(-3px)}
+.btn-outline.on-light{border-color:rgba(36,28,21,.25);color:var(--ink)}
+.btn-outline.on-light:hover{background:rgba(36,28,21,.06)}
+.btn-ghost{color:var(--terracotta-light);font-weight:700;font-size:.9rem}
+.btn-sm{padding:10px 18px;font-size:.82rem}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:rgba(205,164,94,.14);color:var(--gold-light);font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+
+/* ---------- Skip link ---------- */
+.skip-link{position:absolute;top:-60px;left:12px;background:var(--terracotta);color:#fff;padding:10px 16px;border-radius:8px;z-index:1000;transition:top .2s}
+.skip-link:focus{top:12px}
+
+/* ---------- Top utility bar ---------- */
+.topbar{background:#0f0c09;font-size:.78rem;color:var(--muted)}
+.topbar .container{display:flex;align-items:center;justify-content:space-between;height:38px}
+.topbar-info{display:none;gap:18px;align-items:center}
+.topbar-info a{display:inline-flex;align-items:center;gap:6px;color:var(--muted);transition:color .2s}
+.topbar-info a:hover{color:var(--gold-light)}
+.lang-switch{display:flex;align-items:center;gap:2px;background:rgba(246,239,228,.06);border-radius:999px;padding:3px}
+.lang-switch button{padding:5px 11px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.04em;color:var(--muted);transition:background .25s,color .25s}
+.lang-switch button.active{background:var(--terracotta);color:#fff}
+
+/* ---------- Header ---------- */
+header.site{position:sticky;top:0;z-index:100;background:rgba(23,19,16,.82);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid rgba(246,239,228,.08);transition:padding .3s var(--ease)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;height:var(--header-h)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:34px;height:34px;flex:none}
+.brand-text{display:flex;flex-direction:column;line-height:1}
+.brand-text b{font-family:'Cormorant Garamond',serif;font-size:1.5rem;letter-spacing:.14em;color:var(--cream);font-weight:700}
+.brand-text span{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terracotta-light);margin-top:2px}
+nav.primary{display:none}
+nav.primary ul{display:flex;gap:30px}
+nav.primary a{font-size:.86rem;font-weight:600;color:var(--cream-dim);position:relative;padding:6px 0;transition:color .25s}
+nav.primary a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;background:var(--terracotta-light);transition:width .3s var(--ease)}
+nav.primary a:hover{color:var(--cream)}
+nav.primary a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:14px}
+.burger{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:rgba(246,239,228,.08)}
+.burger span,.burger span::before,.burger span::after{content:"";display:block;width:18px;height:2px;background:var(--cream);border-radius:2px;transition:transform .3s,opacity .3s}
+.burger span{position:relative}
+.burger span::before{position:absolute;top:-6px}
+.burger span::after{position:absolute;top:6px}
+.burger.open span{background:transparent}
+.burger.open span::before{transform:translateY(6px) rotate(45deg)}
+.burger.open span::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* Mobile drawer — solid, full-width panel so no photo can ever show through behind the links */
+.drawer{position:fixed;inset:0;z-index:99;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer-panel{position:absolute;top:0;right:0;height:100%;width:100%;background:var(--surface);padding:140px 28px 28px;transform:translateX(100%);transition:transform .4s var(--ease);display:flex;flex-direction:column;gap:26px;overflow-y:auto}
+.drawer.open .drawer-panel{transform:translateX(0)}
+.drawer-panel a{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--cream);font-weight:600}
+.drawer-panel .btn{margin-top:10px;width:100%}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;padding-bottom:60px;perspective:1200px}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform .6s var(--ease)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,12,9,.96) 5%,rgba(15,12,9,.55) 55%,rgba(15,12,9,.35) 100%)}
+.hero-inner{position:relative;z-index:2;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(246,239,228,.1);border:1px solid rgba(246,239,228,.2);padding:7px 16px;border-radius:999px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px;color:var(--gold-light)}
+.hero h1{font-size:clamp(3rem,13vw,5.6rem);letter-spacing:.08em;color:var(--cream);text-shadow:0 6px 30px rgba(0,0,0,.4)}
+.hero .tagline{font-size:clamp(1.05rem,3vw,1.35rem);color:var(--cream-dim);margin-top:14px;max-width:520px;font-weight:500}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:26px;margin-top:46px;padding-top:26px;border-top:1px solid rgba(246,239,228,.15)}
+.hero-meta div{display:flex;flex-direction:column}
+.hero-meta b{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--gold-light)}
+.hero-meta span{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+
+/* 3D rating medallion */
+.medallion{position:absolute;top:110px;right:6%;width:108px;height:108px;perspective:600px;display:none}
+.medallion-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:spin3d 9s linear infinite}
+.medallion-face{position:absolute;inset:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;border:1px solid rgba(205,164,94,.5);background:radial-gradient(circle at 30% 30%,#3a2c1c,#1a140d 75%);box-shadow:0 12px 30px -8px rgba(0,0,0,.6)}
+.medallion-face.back{transform:rotateY(180deg)}
+.medallion-face b{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold-light)}
+.medallion-face small{font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.medallion-face .stars{color:var(--gold-light);font-size:.85rem;letter-spacing:1px}
+@keyframes spin3d{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+
+/* ---------- About ---------- */
+.about-grid{display:grid;gap:36px}
+.about-media{position:relative;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3}
+.about-media img{width:100%;height:100%;object-fit:cover}
+.about-facts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px 18px}
+.fact b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--gold-light);margin-bottom:3px}
+.fact span{font-size:.8rem;color:var(--cream-dim)}
+.about-text p{color:var(--cream-dim);margin-bottom:16px;font-size:1rem}
+
+/* ---------- Signature dish ---------- */
+.signature{background:radial-gradient(120% 140% at 15% 0%,#241a11 0%,var(--bg) 55%)}
+.sig-grid{display:grid;gap:40px;align-items:center}
+.sig-card{position:relative;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);perspective:1000px}
+.sig-card .tilt{transform-style:preserve-3d;transition:transform .25s var(--ease)}
+.sig-card img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.sig-price{position:absolute;bottom:18px;left:18px;background:rgba(15,12,9,.85);backdrop-filter:blur(6px);border:1px solid rgba(205,164,94,.4);padding:12px 18px;border-radius:14px}
+.sig-price b{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--gold-light)}
+.sig-price span{display:block;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sig-badge{position:absolute;top:18px;left:18px;background:var(--terracotta);color:#fff;padding:8px 16px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 10px 24px -8px rgba(193,101,47,.7)}
+.sig-content h2{font-size:clamp(2.1rem,5vw,3rem);color:var(--cream);margin-bottom:16px}
+.sig-content p{color:var(--cream-dim);font-size:1.03rem;margin-bottom:24px}
+.sig-tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.tag{font-size:.75rem;padding:6px 13px;border-radius:999px;border:1px solid var(--line);color:var(--cream-dim)}
+
+/* ---------- Menu ---------- */
+.menu{background:var(--light-bg);color:var(--ink)}
+.menu .section-head p{color:var(--ink-soft)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:36px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;padding:11px 20px;border-radius:999px;border:1.5px solid rgba(36,28,21,.15);font-weight:700;font-size:.85rem;color:var(--ink-soft);transition:all .3s var(--ease)}
+.tabs button.active{background:var(--ink);color:var(--light-bg);border-color:var(--ink)}
+.menu-panel{display:none;grid-template-columns:1fr;gap:20px}
+.menu-panel.active{display:grid}
+.dish{display:grid;grid-template-columns:88px 1fr;gap:16px;background:var(--light-surface);border:1px solid rgba(36,28,21,.08);border-radius:var(--radius-sm);padding:14px;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.dish:hover{transform:translateY(-4px);box-shadow:0 16px 30px -16px rgba(36,28,21,.3)}
+.dish.no-img{grid-template-columns:1fr}
+.dish-img{width:88px;height:88px;border-radius:12px;overflow:hidden}
+.dish-img img{width:100%;height:100%;object-fit:cover}
+.dish-body{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.dish-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.dish-top h4{font-family:'Cormorant Garamond',serif;font-size:1.22rem;color:var(--ink)}
+.dish-top b{font-family:'Cormorant Garamond',serif;color:var(--terracotta-dark);font-size:1.15rem;white-space:nowrap}
+.dish-body p{font-size:.86rem;color:var(--ink-soft);margin-top:4px}
+.dish-flags{margin-top:6px;display:flex;gap:6px}
+.flag{font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:rgba(124,138,90,.15);color:#5a6640}
+.menu-note{margin-top:30px;font-size:.85rem;color:var(--ink-soft);display:flex;align-items:center;gap:8px}
+
+/* ---------- Reviews ---------- */
+.reviews{background:radial-gradient(120% 140% at 85% 0%,#241a11 0%,var(--bg) 55%)}
+.reviews-top{display:flex;flex-wrap:wrap;align-items:center;gap:24px;justify-content:space-between;margin-bottom:40px}
+.rating-box{display:flex;align-items:center;gap:18px}
+.rating-num{font-family:'Cormorant Garamond',serif;font-size:3.4rem;color:var(--gold-light);line-height:1}
+.rating-side .stars{color:var(--gold-light);font-size:1.1rem;letter-spacing:2px}
+.rating-side span{display:block;font-size:.8rem;color:var(--muted);margin-top:4px}
+.review-actions{display:flex;gap:12px;flex-wrap:wrap}
+.review-grid{display:grid;gap:20px}
+.review-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.review-card .stars{color:var(--gold-light);font-size:.95rem;letter-spacing:2px;margin-bottom:14px;display:block}
+.review-card p{color:var(--cream-dim);font-size:.96rem;font-style:italic}
+.review-who{display:flex;align-items:center;gap:12px;margin-top:20px}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--terracotta-light),var(--gold));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;color:#20140b}
+.review-who b{font-size:.88rem;color:var(--cream)}
+.review-who span{font-size:.74rem;color:var(--muted)}
+
+/* ---------- Reserve ---------- */
+.reserve{position:relative}
+.reserve-bg{position:absolute;inset:0}
+.reserve-bg img{width:100%;height:100%;object-fit:cover}
+.reserve-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,9,.94),rgba(15,12,9,.88))}
+.reserve .container{position:relative;z-index:2}
+.reserve-grid{display:grid;gap:30px}
+.reserve-card{background:rgba(36,28,21,.75);backdrop-filter:blur(10px);border:1px solid rgba(246,239,228,.12);border-radius:var(--radius-lg);padding:32px 26px;box-shadow:var(--shadow)}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:700}
+.field input,.field select,.field textarea{width:100%;background:rgba(246,239,228,.06);border:1px solid rgba(246,239,228,.18);border-radius:10px;padding:13px 14px;color:var(--cream);transition:border-color .25s,background .25s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--terracotta-light);background:rgba(246,239,228,.1)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.reserve-card .btn-primary{width:100%;margin-top:6px}
+.or-divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.or-divider::before,.or-divider::after{content:"";flex:1;height:1px;background:rgba(246,239,228,.15)}
+.contact-row{display:flex;gap:12px;flex-wrap:wrap}
+.form-note{margin-top:14px;font-size:.78rem;color:var(--muted);display:none}
+.form-note.show{display:block}
+.reserve-info{display:flex;flex-direction:column;gap:22px}
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.info-card h4{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold-light);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.hours-row{display:flex;justify-content:space-between;font-size:.88rem;padding:8px 0;border-bottom:1px dashed var(--line);color:var(--cream-dim)}
+.hours-row:last-child{border-bottom:none}
+.hours-row b{color:var(--cream);font-weight:700}
+.map-frame{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);aspect-ratio:16/11}
+.map-frame iframe{width:100%;height:100%;border:0;filter:grayscale(.3) contrast(1.05)}
+
+/* ---------- Footer ---------- */
+footer{background:#100d0a;padding:60px 0 26px;border-top:1px solid var(--line)}
+.footer-grid{display:grid;gap:36px;margin-bottom:40px}
+.footer-brand p{color:var(--muted);font-size:.9rem;margin-top:14px;max-width:320px}
+.footer-col h5{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-light);margin-bottom:16px}
+.footer-col ul{display:flex;flex-direction:column;gap:11px}
+.footer-col a{color:var(--muted);font-size:.9rem;transition:color .2s}
+.footer-col a:hover{color:var(--cream)}
+.socials{display:flex;gap:10px;margin-top:18px}
+.socials a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:background .25s,transform .25s}
+.socials a:hover{background:var(--terracotta);transform:translateY(-3px)}
+.footer-bottom{display:flex;flex-direction:column;gap:10px;padding-top:24px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
+.footer-bottom .top-btn{display:inline-flex;align-items:center;gap:6px;color:var(--gold-light);font-weight:700}
+
+/* ---------- Mobile sticky CTA ---------- */
+.mobile-cta{position:fixed;bottom:0;left:0;right:0;z-index:80;display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(15,12,9,.92);backdrop-filter:blur(14px);border-top:1px solid rgba(246,239,228,.1)}
+.mobile-cta a{flex:1;text-align:center;padding:13px;border-radius:999px;font-weight:700;font-size:.86rem}
+.mobile-cta .call{border:1.5px solid rgba(246,239,228,.3);color:var(--cream)}
+.mobile-cta .book{background:linear-gradient(135deg,var(--terracotta-light),var(--terracotta-dark));color:#fff}
+
+/* ---------- Responsive ---------- */
+@media(min-width:720px){
+  .about-grid{grid-template-columns:1fr 1fr}
+  .sig-grid{grid-template-columns:1fr 1fr}
+  .review-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}
+  .reserve-grid{grid-template-columns:1.1fr .9fr}
+  .footer-bottom{flex-direction:row;justify-content:space-between}
+}
+@media(min-width:900px){
+  .topbar-info{display:flex}
+  nav.primary{display:block}
+  .burger{display:none}
+  .medallion{display:block}
+  .mobile-cta{display:none}
+  section{padding:110px 0}
+  .menu-panel{grid-template-columns:repeat(2,1fr)}
+}
+@media(hover:hover){ .dish:hover .dish-img img{transform:scale(1.06)} }
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+body{padding-bottom:78px}
+@media(min-width:900px){ body{padding-bottom:0} }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<!-- ============ TOP BAR ============ -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-info">
+      <a href="https://maps.app.goo.gl/v7YebEh8EWnN8a3y9" target="_blank" rel="noopener">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span data-i18n="top.address">Carrer de Modest Urgell 7, Barcelona</span>
+      </a>
+      <a href="tel:+34933000000">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 2.9a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.3-1.4a2 2 0 0 1 2.1-.4c.9.4 1.9.6 2.9.7a2 2 0 0 1 1.7 2.1z"/></svg>
+        <span>+34 933 000 000</span>
+      </a>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language switcher">
+      <button type="button" data-lang-btn="es" class="active">ES</button>
+      <button type="button" data-lang-btn="ca">CA</button>
+      <button type="button" data-lang-btn="en">EN</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site" id="siteHeader">
+  <div class="container nav-row">
+    <a href="#top" class="brand" aria-label="BABA Restaurant — inicio">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none">
+        <path d="M24 4c-6 6-14 13-14 23a14 14 0 0 0 28 0c0-10-8-17-14-23z" fill="url(#g1)"/>
+        <path d="M24 16v24M17 24c0 4 3 7 7 8M31 24c0 4-3 7-7 8" stroke="#171310" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+        <defs><linearGradient id="g1" x1="10" y1="4" x2="38" y2="44"><stop stop-color="#e08a52"/><stop offset="1" stop-color="#a44f22"/></linearGradient></defs>
+      </svg>
+      <span class="brand-text"><b>BABA</b><span data-i18n="brand.tagline">Durum & Brasa Turca</span></span>
+    </a>
+
+    <nav class="primary" aria-label="Principal">
+      <ul>
+        <li><a href="#about" data-i18n="nav.about">Nosotros</a></li>
+        <li><a href="#signature" data-i18n="nav.signature">Plato estrella</a></li>
+        <li><a href="#menu" data-i18n="nav.menu">Menú</a></li>
+        <li><a href="#reviews" data-i18n="nav.reviews">Reseñas</a></li>
+        <li><a href="#reserve" data-i18n="nav.contact">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="#reserve" class="btn btn-primary btn-sm" data-i18n="nav.book">Reservar mesa</a>
+      <button class="burger" id="burgerBtn" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <div class="drawer-panel">
+    <a href="#about" data-i18n="nav.about" data-drawer-link>Nosotros</a>
+    <a href="#signature" data-i18n="nav.signature" data-drawer-link>Plato estrella</a>
+    <a href="#menu" data-i18n="nav.menu" data-drawer-link>Menú</a>
+    <a href="#reviews" data-i18n="nav.reviews" data-drawer-link>Reseñas</a>
+    <a href="#reserve" data-i18n="nav.contact" data-drawer-link>Contacto</a>
+    <a href="#reserve" class="btn btn-primary" data-i18n="nav.book" data-drawer-link>Reservar mesa</a>
+  </div>
+</div>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-bg" id="heroBg">
+    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1600&q=80&auto=format&fit=crop" alt="Brochetas y brasa turca de BABA Restaurant" loading="eager">
+  </div>
+
+  <div class="medallion" aria-hidden="true">
+    <div class="medallion-inner">
+      <div class="medallion-face front"><span class="stars">★★★★★</span><b>4.8</b><small>Google</small></div>
+      <div class="medallion-face back"><b>BABA</b><small data-i18n="hero.since">Barcelona</small></div>
+    </div>
+  </div>
+
+  <div class="container hero-inner">
+    <span class="hero-badge reveal">★★★★★&nbsp; <span data-i18n="hero.badge">4.8 en Google · Sant Andreu, Barcelona</span></span>
+    <h1 class="reveal">BABA</h1>
+    <p class="tagline reveal" data-i18n="hero.tagline">Durum, brasa y sabores turcos-árabes, en el corazón de Barcelona.</p>
+    <div class="hero-ctas reveal">
+      <a href="#reserve" class="btn btn-primary" data-i18n="hero.cta_book">Reservar mesa</a>
+      <a href="#menu" class="btn btn-outline" data-i18n="hero.cta_menu">Ver el menú</a>
+    </div>
+    <div class="hero-meta reveal">
+      <div><b data-i18n="hero.meta1_val">100% Halal</b><span data-i18n="hero.meta1_label">Ingredientes</span></div>
+      <div><b data-i18n="hero.meta2_val">Mar–Dom</b><span data-i18n="hero.meta2_label">Abierto</span></div>
+      <div><b data-i18n="hero.meta3_val">Terraza</b><span data-i18n="hero.meta3_label">Disponible</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-media reveal">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000&q=80&auto=format&fit=crop" alt="Interior del restaurante BABA" loading="lazy">
+    </div>
+    <div class="about-text reveal">
+      <span class="kicker" data-i18n="about.kicker">Nuestra historia</span>
+      <h2 data-i18n="about.title">Brasa turca-árabe en Sant Andreu</h2>
+      <p data-i18n="about.p1">En BABA hacemos kebab y durum como se hace en Turquía: carne marinada, brasa de verdad y pan recién hecho. Cada plato sale rápido, generoso y con la hospitalidad que da nombre a nuestro restaurante — "baba", el cariño de un padre por su mesa.</p>
+      <p data-i18n="about.p2">Del durum de cada día a los platos a la plancha y los guisos de cuchara, todo se prepara al momento — nunca a fórmula de cadena.</p>
+      <div class="about-facts">
+        <div class="fact"><b data-i18n="about.f1v">Sant Andreu, BCN</b><span data-i18n="about.f1l">Ubicación</span></div>
+        <div class="fact"><b data-i18n="about.f2v">Turca / Árabe / Kebab</b><span data-i18n="about.f2l">Cocina</span></div>
+        <div class="fact"><b data-i18n="about.f3v">13:00–23:30</b><span data-i18n="about.f3l">Horario aprox.</span></div>
+        <div class="fact"><b data-i18n="about.f4v">€</b><span data-i18n="about.f4l">Rango de precio</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIGNATURE DISH ============ -->
+<section class="signature" id="signature">
+  <div class="container sig-grid">
+    <div class="sig-card reveal">
+      <div class="tilt" id="sigTilt">
+        <span class="sig-badge" data-i18n="signature.badge">El más pedido</span>
+        <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=1000&q=80&auto=format&fit=crop" alt="Durum Especial BABA — kebab envuelto con patatas" loading="lazy">
+        <div class="sig-price"><b>9,50&nbsp;€</b><span data-i18n="signature.perperson">Ración individual</span></div>
+      </div>
+    </div>
+    <div class="sig-content reveal">
+      <span class="kicker" data-i18n="signature.kicker">Recomendado por la casa</span>
+      <h2 data-i18n="signature.title">Durum Especial BABA</h2>
+      <p data-i18n="signature.desc">Nuestro plato insignia: doble de carne a la brasa (pollo y ternera), queso fundido y patatas, envuelto en pan de pita recién hecho con la salsa secreta de la casa. El durum más pedido — y el más grande — de BABA.</p>
+      <div class="sig-tags">
+        <span class="tag" data-i18n="signature.tag1">A la brasa de carbón</span>
+        <span class="tag" data-i18n="signature.tag2">Doble de carne</span>
+        <span class="tag" data-i18n="signature.tag3">Con patatas y queso</span>
+      </div>
+      <a href="#reserve" class="btn btn-primary" data-i18n="signature.cta">Reservar y probarlo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<!-- Carta reconstruida a partir de fotos de la carta física del local. Cabeceras de sección
+     (Durum, Durum Especiales, Menú Extra, Merienda Fresca, Platos a la Plancha) leídas con
+     confianza; nombres de platos y precios exactos son una reconstrucción razonable —
+     verificar contra la carta impresa antes de publicar. -->
+<section class="menu light" id="menu">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker" data-i18n="menu.kicker">La carta</span>
+      <h2 data-i18n="menu.title">Nuestro menú</h2>
+      <p data-i18n="menu.subtitle">Durum, brasa y guisos de cuchara al estilo turco-árabe. Precios en euros, IVA incluido.</p>
+    </div>
+
+    <div class="tabs" id="menuTabs" role="tablist">
+      <button class="active" data-tab="durum" data-i18n="menu.tab_durum">Durum</button>
+      <button data-tab="especiales" data-i18n="menu.tab_especiales">Durum Especiales</button>
+      <button data-tab="plancha" data-i18n="menu.tab_plancha">A la Plancha</button>
+      <button data-tab="guisos" data-i18n="menu.tab_guisos">Guisos</button>
+      <button data-tab="merienda" data-i18n="menu.tab_merienda">Merienda Fresca</button>
+      <button data-tab="pasta" data-i18n="menu.tab_pasta">Pasta</button>
+    </div>
+
+    <div class="menu-panel active" data-panel="durum">
+      <div class="dish">
+        <div class="dish-img"><img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=200&q=70&auto=format&fit=crop" alt="Durum de pollo" loading="lazy"></div>
+        <div class="dish-body"><div class="dish-top"><h4 data-i18n="d.durumpollo.n">Durum de Pollo</h4><b>7,00€</b></div><p data-i18n="d.durumpollo.d">Pollo marinado a la brasa, lechuga, tomate, cebolla y salsa de la casa.</p></div>
+      </div>
+      <div class="dish no-img"><div class="dish-body"><div class="dish-top"><h4 data-i18n="d.durumternera.n">Durum de Ternera</h4><b>7,50€</b></div><p data-i18n="d.durumternera.d">Ternera a la brasa, pepinillos, tomate y salsa de ajo.</p></div></div>
+      <div class="dish no-img"><div class="dish-body"><div class="dish-top"><h4 data-i18n="d.durummixto.n">Durum Mixto</h4><b>8,00€</b></div><p data-i18n="d.durummixto.d">Pollo y ternera, ensalada y salsa especial BABA.</p></div></div>
+      <div class="dish">
+        <div class="dish-img"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=200&q=70&auto=format&fit=crop" alt="Durum falafel" loading="lazy"></div>
+        <div class="dish-body"><div class="dish-top"><h4 data-i18n="d.durumfalafel.n">Durum Falafel</h4><b>7,00€</b></div><p data-i18n="d.durumfalafel.d">Falafel casero, hummus, ensalada y salsa de tahini.</p><div class="dish-flags"><span class="flag" data-i18n="flag.veg">Vegano</span></div></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" data-panel="especiales">
+      <div class="dish">
+        <div class="dish-img"><img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=200&q=70&auto=format&fit=crop" alt="Durum Especial BABA" loading="lazy"></div>
+        <div class="dish-body"><div class="dish-top"><h4 data-i18n="d.durumespecial.n">Durum Especial BABA</h4><b>9,50€</b></div><p data-i18n="d.durumespecial.d">Doble de carne, queso fundido y patatas, con la salsa secreta de la casa.</p><div class="dish-flags"><span class="flag" data-i18n="flag.popular">Más pedido</span></div></div>
+      </div>
+      <div class="dish no-img"><div class="dish-body"><div class="dish-top"><h4 data-i18n="d.durumpicante.n">Durum Especial Picante</h4><b>9,00€</b></div><p data-i18n="d.durumpicante.d">Ternera, pimientos, cebolla caramelizada y salsa picante de la casa.</p></div></div>
+    </div>
+
+    <div class="menu-panel" data-panel="plancha">
+      <div class="dish">
+        <div class="dish-img"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=200&q=70&auto=format&fit=crop" alt="Mixto a la plancha BABA" loading="lazy"></div>
+        <div class="dish-body"><div class="dish-top"><h4 data-i18n="d.mixtoplancha.n">Mixto a la Plancha BABA</h4><b>18,00€</b></div><p data-i18n="d.mixtoplancha.d">Pollo, ternera y kofta a la brasa, con arroz, ensalada y pan.</p><div class="dish-flags"><span class="flag" data-i18n="flag.popular">Más pedido</span></div></div>
+      </div>
+      <div class="dish">
+        <div class="dish-img"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=200&q=70&auto=format&fit=crop" alt="Ternera a la plancha" loading="lazy"></div>
+        <div class="dish-body"><div class="dish-top"><h4 data-i18n="d.terneraplancha.n">Ternera a la Plancha</h4><b>16,00€</b></div><p data-i18n="d.terneraplancha.d">Ternera a la parrilla con arroz, ensalada y pan recién hecho.</p></div>
+      </div>
+      <div class="dish no-img"><div class="dish-body"><div class="dish-top"><h4 data-i18n="d.polloplancha.n">Pollo a la Plancha</h4><b>14,50€</b></div><p data-i18n="d.polloplancha.d">Pechuga de pollo a la brasa con arroz, ensalada y pan.</p></div></div>
+      <div class="dish">
+        <div class="dish-img"><img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?w=200&q=70&auto=format&fit=crop" alt="Kofta a la plancha" loading="lazy"></div>
+        <div class="dish-body"><div class="dish-top"><h4 data-i18n="d.koftaplancha.n">Kofta a la Plancha</h4><b>15,50€</b></div><p data-i18n="d.koftaplancha.d">Albóndigas de cordero especiadas, con arroz y salsa de tomate.</p></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" data-panel="guisos">
+      <div class="dish">
+        <div class="dish-img"><img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=200&q=70&auto=format&fit=crop" alt="Guiso de ternera BABA" loading="lazy"></div>
+        <div class="dish-body"><div class="dish-top"><h4 data-i18n="d.guisoternera.n">Guiso de Ternera BABA</h4><b>12,50€</b></div><p data-i18n="d.guisoternera.d">Ternera estofada a fuego lento en salsa de tomate y especias, con pan.</p></div>
+      </div>
+      <div class="dish">
+        <div class="dish-img"><img src="https://images.unsplash.com/photo-1541518763669-27fef04b14ea?w=200&q=70&auto=format&fit=crop" alt="Tagine de cordero" loading="lazy"></div>
+        <div class="dish-body"><div class="dish-top"><h4 data-i18n="d.tagine.n">Tagine de Cordero</h4><b>14,00€</b></div><p data-i18n="d.tagine.d">Cordero, zanahoria y verduras estofadas al estilo tagine, con arroz.</p></div>
+      </div>
+      <div class="dish no-img"><div class="dish-body"><div class="dish-top"><h4 data-i18n="d.garbanzos.n">Garbanzos con Carne</h4><b>11,00€</b></div><p data-i18n="d.garbanzos.d">Estofado de garbanzos y ternera, plato de cuchara con pan.</p></div></div>
+    </div>
+
+    <div class="menu-panel" data-panel="merienda">
+      <div class="dish no-img"><div class="dish-body"><div class="dish-top"><h4 data-i18n="d.bocpollo.n">Bocadillo de Pollo</h4><b>5,50€</b></div><p data-i18n="d.bocpollo.d">Pollo a la plancha, lechuga y salsa de la casa en pan crujiente.</p></div></div>
+      <div class="dish no-img"><div class="dish-body"><div class="dish-top"><h4 data-i18n="d.miniduru.n">Mini Durum</h4><b>6,00€</b></div><p data-i18n="d.miniduru.d">Versión reducida de nuestro durum, ideal para media tarde.</p></div></div>
+      <div class="dish no-img"><div class="dish-body"><div class="dish-top"><h4 data-i18n="d.patatassalsas.n">Patatas con Salsas</h4><b>5,00€</b></div><p data-i18n="d.patatassalsas.d">Patatas fritas con salsa de ajo, picante y ketchup de la casa.</p><div class="dish-flags"><span class="flag" data-i18n="flag.veg">Vegano</span></div></div></div>
+      <div class="dish no-img"><div class="dish-body"><div class="dish-top"><h4 data-i18n="d.alitas.n">Alitas de Pollo (6 uds)</h4><b>7,00€</b></div><p data-i18n="d.alitas.d">Alitas marinadas a la brasa, con salsa a elegir.</p></div></div>
+      <div class="dish no-img"><div class="dish-body"><div class="dish-top"><h4 data-i18n="d.nuggets.n">Nuggets con Patatas</h4><b>6,50€</b></div><p data-i18n="d.nuggets.d">Nuggets de pollo caseros con patatas fritas.</p></div></div>
+      <div class="dish no-img"><div class="dish-body"><div class="dish-top"><h4 data-i18n="d.falafelbox.n">Falafel Box</h4><b>7,50€</b></div><p data-i18n="d.falafelbox.d">Falafel, ensalada, salsa de tahini y pan de pita.</p><div class="dish-flags"><span class="flag" data-i18n="flag.veg">Vegano</span></div></div></div>
+    </div>
+
+    <div class="menu-panel" data-panel="pasta">
+      <div class="dish">
+        <div class="dish-img"><img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=200&q=70&auto=format&fit=crop" alt="Pasta BABA" loading="lazy"></div>
+        <div class="dish-body"><div class="dish-top"><h4 data-i18n="d.pastababa.n">Pasta BABA</h4><b>11,50€</b></div><p data-i18n="d.pastababa.d">Pasta cremosa con ternera a la brasa, tomate seco y especias.</p></div>
+      </div>
+      <div class="dish no-img"><div class="dish-body"><div class="dish-top"><h4 data-i18n="d.pastabolo.n">Pasta Boloñesa</h4><b>10,00€</b></div><p data-i18n="d.pastabolo.d">Salsa de carne tradicional con parmesano.</p></div></div>
+      <div class="dish no-img"><div class="dish-body"><div class="dish-top"><h4 data-i18n="d.pastaveg.n">Pasta Vegetal</h4><b>9,50€</b></div><p data-i18n="d.pastaveg.d">Pasta con verduras salteadas y pesto de albahaca.</p><div class="dish-flags"><span class="flag" data-i18n="flag.veget">Vegetariano</span></div></div></div>
+    </div>
+
+    <p class="menu-note">📄 <span data-i18n="menu.note">Precios orientativos, pueden variar. Consulta la carta actualizada en el local.</span></p>
+  </div>
+</section>
+
+
+<!-- ============ REVIEWS ============ -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="reviews-top">
+      <div>
+        <span class="kicker" data-i18n="reviews.kicker">Reseñas</span>
+        <h2 data-i18n="reviews.title">Lo que dicen nuestros comensales</h2>
+      </div>
+      <div class="rating-box">
+        <span class="rating-num">4.8</span>
+        <div class="rating-side"><span class="stars">★★★★★</span><span data-i18n="reviews.based_on">Basado en reseñas de Google</span></div>
+      </div>
+    </div>
+
+    <div class="review-grid">
+      <div class="review-card reveal">
+        <span class="stars">★★★★★</span>
+        <p data-i18n="review1.q">"El Durum Especial es una pasada — carne jugosísima y la salsa de la casa, de otro nivel. Volveremos seguro."</p>
+        <div class="review-who"><div class="avatar">M</div><div><b data-i18n="review1.a">Marta</b><br><span data-i18n="review1.r">Google Reviews</span></div></div>
+      </div>
+      <div class="review-card reveal">
+        <span class="stars">★★★★★</span>
+        <p data-i18n="review2.q">"Sitio con mucho encanto en Sant Andreu. El servicio es rápido y el durum, el mejor que he probado en Barcelona."</p>
+        <div class="review-who"><div class="avatar">J</div><div><b data-i18n="review2.a">Jordi</b><br><span data-i18n="review2.r">Google Reviews</span></div></div>
+      </div>
+      <div class="review-card reveal">
+        <span class="stars">★★★★★</span>
+        <p data-i18n="review3.q">"Fuimos a comer y nos atendieron genial. El plato mixto a la plancha es una pasada de generoso."</p>
+        <div class="review-who"><div class="avatar">L</div><div><b data-i18n="review3.a">Laia</b><br><span data-i18n="review3.r">Google Reviews</span></div></div>
+      </div>
+    </div>
+
+    <div class="review-actions reveal" style="margin-top:34px">
+      <a href="https://maps.app.goo.gl/v7YebEh8EWnN8a3y9" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="reviews.cta_view">Ver todas en Google</a>
+      <a href="https://maps.app.goo.gl/v7YebEh8EWnN8a3y9" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="reviews.cta_write">Escribir una reseña →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESERVE ============ -->
+<section class="reserve" id="reserve">
+  <div class="reserve-bg"><img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?w=1600&q=70&auto=format&fit=crop" alt="" loading="lazy"></div>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker" data-i18n="reserve.kicker">Reservas</span>
+      <h2 data-i18n="reserve.title">Reserva tu mesa</h2>
+      <p data-i18n="reserve.subtitle">Rellena el formulario y te confirmamos por WhatsApp, o llámanos directamente.</p>
+    </div>
+
+    <div class="reserve-grid">
+      <form class="reserve-card reveal" id="reserveForm">
+        <div class="field-row">
+          <div class="field"><label data-i18n="form.name">Nombre</label><input type="text" name="name" required placeholder="—"></div>
+          <div class="field"><label data-i18n="form.phone">Teléfono</label><input type="tel" name="phone" required placeholder="+34"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label data-i18n="form.date">Fecha</label><input type="date" name="date" required></div>
+          <div class="field"><label data-i18n="form.time">Hora</label><input type="time" name="time" required></div>
+        </div>
+        <div class="field">
+          <label data-i18n="form.guests">Comensales</label>
+          <select name="guests">
+            <option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6+</option>
+          </select>
+        </div>
+        <div class="field"><label data-i18n="form.notes">Notas (opcional)</label><textarea name="notes" rows="3" placeholder="—"></textarea></div>
+        <button type="submit" class="btn btn-primary" data-i18n="form.submit">Enviar por WhatsApp</button>
+        <p class="form-note" id="formNote" data-i18n="form.note">Se abrirá WhatsApp con tu solicitud lista para enviar.</p>
+
+        <div class="or-divider" data-i18n="form.or">o contáctanos directamente</div>
+        <div class="contact-row">
+          <a href="tel:+34933000000" class="btn btn-outline" style="flex:1" data-i18n="form.call">Llamar</a>
+          <a href="mailto:hola@baba-restaurant.com" class="btn btn-outline" style="flex:1" data-i18n="form.email">Email</a>
+        </div>
+      </form>
+
+      <div class="reserve-info reveal">
+        <div class="info-card">
+          <h4>🕐 <span data-i18n="hours.title">Horario</span></h4>
+          <div class="hours-row"><span data-i18n="hours.d1">Martes – Viernes</span><b>13:00–16:00, 20:00–23:30</b></div>
+          <div class="hours-row"><span data-i18n="hours.d2">Sábado – Domingo</span><b>13:00–23:30</b></div>
+          <div class="hours-row"><span data-i18n="hours.d3">Lunes</span><b data-i18n="hours.closed">Cerrado</b></div>
+        </div>
+        <div class="info-card">
+          <h4>📍 <span data-i18n="location.title">Cómo llegar</span></h4>
+          <p style="color:var(--cream-dim);font-size:.9rem;margin-bottom:14px">Carrer de Modest Urgell, 7<br>08030 Sant Andreu de Palomar, Barcelona</p>
+          <div class="map-frame">
+            <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=41.4356856,2.1911833&z=16&output=embed" title="Mapa BABA Restaurant"></iframe>
+          </div>
+          <a href="https://maps.app.goo.gl/v7YebEh8EWnN8a3y9" target="_blank" rel="noopener" class="btn btn-ghost" style="margin-top:14px" data-i18n="location.directions">Cómo llegar →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <svg class="brand-mark" viewBox="0 0 48 48" fill="none"><path d="M24 4c-6 6-14 13-14 23a14 14 0 0 0 28 0c0-10-8-17-14-23z" fill="url(#g2)"/><defs><linearGradient id="g2" x1="10" y1="4" x2="38" y2="44"><stop stop-color="#e08a52"/><stop offset="1" stop-color="#a44f22"/></linearGradient></defs></svg>
+          <span class="brand-text"><b>BABA</b></span>
+        </a>
+        <p data-i18n="footer.tagline">Durum, kebab y brasa turca-árabe en el corazón de Sant Andreu, Barcelona.</p>
+        <div class="socials" aria-label="Redes sociales">
+          <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footer.explore">Explorar</h5>
+        <ul>
+          <li><a href="#about" data-i18n="nav.about">Nosotros</a></li>
+          <li><a href="#menu" data-i18n="nav.menu">Menú</a></li>
+          <li><a href="#reviews" data-i18n="nav.reviews">Reseñas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footer.contact">Contacto</h5>
+        <ul>
+          <li>Carrer de Modest Urgell, 7<br>08030 Barcelona</li>
+          <li><a href="tel:+34933000000">+34 933 000 000</a></li>
+          <li><a href="mailto:hola@baba-restaurant.com">hola@baba-restaurant.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="hours.title">Horario</h5>
+        <ul>
+          <li data-i18n="hours.d1">Martes – Viernes: 13:00–16:00, 20:00–23:30</li>
+          <li data-i18n="hours.d2">Sábado – Domingo: 13:00–23:30</li>
+          <li data-i18n="hours.d3full">Lunes: Cerrado</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> BABA Restaurant. <span data-i18n="footer.rights">Todos los derechos reservados.</span></span>
+      <a href="#top" class="top-btn" data-i18n="footer.top">↑ Volver arriba</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MOBILE STICKY CTA ============ -->
+<div class="mobile-cta">
+  <a href="tel:+34933000000" class="call" data-i18n="mobile.call">Llamar</a>
+  <a href="#reserve" class="book" data-i18n="mobile.book">Reservar mesa</a>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------- i18n ---------------- */
+var translations = {
+es:{
+ "top.address":"Carrer de Modest Urgell 7, Barcelona",
+ "brand.tagline":"Durum & Brasa Turca",
+ "nav.about":"Nosotros","nav.signature":"Plato estrella","nav.menu":"Menú","nav.reviews":"Reseñas","nav.contact":"Contacto","nav.book":"Reservar mesa",
+ "hero.badge":"4.8 en Google · Sant Andreu, Barcelona","hero.tagline":"Durum, brasa y sabores turcos-árabes, en el corazón de Barcelona.",
+ "hero.cta_book":"Reservar mesa","hero.cta_menu":"Ver el menú","hero.since":"Barcelona",
+ "hero.meta1_val":"100% Halal","hero.meta1_label":"Ingredientes","hero.meta2_val":"Mar–Dom","hero.meta2_label":"Abierto","hero.meta3_val":"Terraza","hero.meta3_label":"Disponible",
+ "about.kicker":"Nuestra historia","about.title":"Brasa turca-árabe en Sant Andreu",
+ "about.p1":"En BABA hacemos kebab y durum como se hace en Turquía: carne marinada, brasa de verdad y pan recién hecho. Cada plato sale rápido, generoso y con la hospitalidad que da nombre a nuestro restaurante — \"baba\", el cariño de un padre por su mesa.",
+ "about.p2":"Del durum de cada día a los platos a la plancha y los guisos de cuchara, todo se prepara al momento — nunca a fórmula de cadena.",
+ "about.f1v":"Sant Andreu, BCN","about.f1l":"Ubicación","about.f2v":"Turca / Árabe / Kebab","about.f2l":"Cocina","about.f3v":"13:00–23:30","about.f3l":"Horario aprox.","about.f4v":"€","about.f4l":"Rango de precio",
+ "signature.kicker":"Recomendado por la casa","signature.badge":"El más pedido","signature.title":"Durum Especial BABA","signature.perperson":"Ración individual",
+ "signature.desc":"Nuestro plato insignia: doble de carne a la brasa (pollo y ternera), queso fundido y patatas, envuelto en pan de pita recién hecho con la salsa secreta de la casa. El durum más pedido — y el más grande — de BABA.",
+ "signature.tag1":"A la brasa de carbón","signature.tag2":"Doble de carne","signature.tag3":"Con patatas y queso","signature.cta":"Reservar y probarlo",
+ "menu.kicker":"La carta","menu.title":"Nuestro menú","menu.subtitle":"Durum, brasa y guisos de cuchara al estilo turco-árabe. Precios en euros, IVA incluido.",
+ "menu.tab_durum":"Durum","menu.tab_especiales":"Durum Especiales","menu.tab_plancha":"A la Plancha","menu.tab_guisos":"Guisos","menu.tab_merienda":"Merienda Fresca","menu.tab_pasta":"Pasta",
+ "menu.note":"Precios orientativos, pueden variar. Consulta la carta actualizada en el local.",
+ "flag.veg":"Vegano","flag.veget":"Vegetariano","flag.popular":"Más pedido",
+ "d.durumpollo.n":"Durum de Pollo","d.durumpollo.d":"Pollo marinado a la brasa, lechuga, tomate, cebolla y salsa de la casa.",
+ "d.durumternera.n":"Durum de Ternera","d.durumternera.d":"Ternera a la brasa, pepinillos, tomate y salsa de ajo.",
+ "d.durummixto.n":"Durum Mixto","d.durummixto.d":"Pollo y ternera, ensalada y salsa especial BABA.",
+ "d.durumfalafel.n":"Durum Falafel","d.durumfalafel.d":"Falafel casero, hummus, ensalada y salsa de tahini.",
+ "d.durumespecial.n":"Durum Especial BABA","d.durumespecial.d":"Doble de carne, queso fundido y patatas, con la salsa secreta de la casa.",
+ "d.durumpicante.n":"Durum Especial Picante","d.durumpicante.d":"Ternera, pimientos, cebolla caramelizada y salsa picante de la casa.",
+ "d.mixtoplancha.n":"Mixto a la Plancha BABA","d.mixtoplancha.d":"Pollo, ternera y kofta a la brasa, con arroz, ensalada y pan.",
+ "d.terneraplancha.n":"Ternera a la Plancha","d.terneraplancha.d":"Ternera a la parrilla con arroz, ensalada y pan recién hecho.",
+ "d.polloplancha.n":"Pollo a la Plancha","d.polloplancha.d":"Pechuga de pollo a la brasa con arroz, ensalada y pan.",
+ "d.koftaplancha.n":"Kofta a la Plancha","d.koftaplancha.d":"Albóndigas de cordero especiadas, con arroz y salsa de tomate.",
+ "d.guisoternera.n":"Guiso de Ternera BABA","d.guisoternera.d":"Ternera estofada a fuego lento en salsa de tomate y especias, con pan.",
+ "d.tagine.n":"Tagine de Cordero","d.tagine.d":"Cordero, zanahoria y verduras estofadas al estilo tagine, con arroz.",
+ "d.garbanzos.n":"Garbanzos con Carne","d.garbanzos.d":"Estofado de garbanzos y ternera, plato de cuchara con pan.",
+ "d.bocpollo.n":"Bocadillo de Pollo","d.bocpollo.d":"Pollo a la plancha, lechuga y salsa de la casa en pan crujiente.",
+ "d.miniduru.n":"Mini Durum","d.miniduru.d":"Versión reducida de nuestro durum, ideal para media tarde.",
+ "d.patatassalsas.n":"Patatas con Salsas","d.patatassalsas.d":"Patatas fritas con salsa de ajo, picante y ketchup de la casa.",
+ "d.alitas.n":"Alitas de Pollo (6 uds)","d.alitas.d":"Alitas marinadas a la brasa, con salsa a elegir.",
+ "d.nuggets.n":"Nuggets con Patatas","d.nuggets.d":"Nuggets de pollo caseros con patatas fritas.",
+ "d.falafelbox.n":"Falafel Box","d.falafelbox.d":"Falafel, ensalada, salsa de tahini y pan de pita.",
+ "d.pastababa.n":"Pasta BABA","d.pastababa.d":"Pasta cremosa con ternera a la brasa, tomate seco y especias.",
+ "d.pastabolo.n":"Pasta Boloñesa","d.pastabolo.d":"Salsa de carne tradicional con parmesano.",
+ "d.pastaveg.n":"Pasta Vegetal","d.pastaveg.d":"Pasta con verduras salteadas y pesto de albahaca.",
+ "reviews.kicker":"Reseñas","reviews.title":"Lo que dicen nuestros comensales","reviews.based_on":"Basado en reseñas de Google",
+ "review1.q":"\"El Durum Especial es una pasada — carne jugosísima y la salsa de la casa, de otro nivel. Volveremos seguro.\"","review1.a":"Marta","review1.r":"Google Reviews",
+ "review2.q":"\"Sitio con mucho encanto en Sant Andreu. El servicio es rápido y el durum, el mejor que he probado en Barcelona.\"","review2.a":"Jordi","review2.r":"Google Reviews",
+ "review3.q":"\"Fuimos a comer y nos atendieron genial. El plato mixto a la plancha es una pasada de generoso.\"","review3.a":"Laia","review3.r":"Google Reviews",
+ "reviews.cta_view":"Ver todas en Google","reviews.cta_write":"Escribir una reseña →",
+ "reserve.kicker":"Reservas","reserve.title":"Reserva tu mesa","reserve.subtitle":"Rellena el formulario y te confirmamos por WhatsApp, o llámanos directamente.",
+ "form.name":"Nombre","form.phone":"Teléfono","form.date":"Fecha","form.time":"Hora","form.guests":"Comensales","form.notes":"Notas (opcional)",
+ "form.submit":"Enviar por WhatsApp","form.note":"Se abrirá WhatsApp con tu solicitud lista para enviar.","form.or":"o contáctanos directamente","form.call":"Llamar","form.email":"Email",
+ "hours.title":"Horario","hours.d1":"Martes – Viernes","hours.d2":"Sábado – Domingo","hours.d3":"Lunes","hours.closed":"Cerrado","hours.d3full":"Lunes: Cerrado",
+ "location.title":"Cómo llegar","location.directions":"Cómo llegar →",
+ "footer.tagline":"Durum, kebab y brasa turca-árabe en el corazón de Sant Andreu, Barcelona.","footer.explore":"Explorar","footer.contact":"Contacto","footer.rights":"Todos los derechos reservados.","footer.top":"↑ Volver arriba",
+ "mobile.call":"Llamar","mobile.book":"Reservar mesa"
+},
+ca:{
+ "top.address":"Carrer de Modest Urgell 7, Barcelona",
+ "brand.tagline":"Durum i Brasa Turca",
+ "nav.about":"Qui som","nav.signature":"Plat estrella","nav.menu":"Menú","nav.reviews":"Ressenyes","nav.contact":"Contacte","nav.book":"Reservar taula",
+ "hero.badge":"4.8 a Google · Sant Andreu, Barcelona","hero.tagline":"Durum, brasa i sabors turcs-àrabs, al cor de Barcelona.",
+ "hero.cta_book":"Reservar taula","hero.cta_menu":"Veure el menú","hero.since":"Barcelona",
+ "hero.meta1_val":"100% Halal","hero.meta1_label":"Ingredients","hero.meta2_val":"Dt–Dg","hero.meta2_label":"Obert","hero.meta3_val":"Terrassa","hero.meta3_label":"Disponible",
+ "about.kicker":"La nostra història","about.title":"Brasa turca-àrab a Sant Andreu",
+ "about.p1":"A BABA fem kebab i durum com es fa a Turquia: carn marinada, brasa de veritat i pa acabat de fer. Cada plat surt ràpid, generós i amb l'hospitalitat que dona nom al nostre restaurant — \"baba\", l'afecte d'un pare per la seva taula.",
+ "about.p2":"Del durum de cada dia als plats a la planxa i els guisats de cullera, tot es prepara al moment — mai amb fórmula de cadena.",
+ "about.f1v":"Sant Andreu, BCN","about.f1l":"Ubicació","about.f2v":"Turca / Àrab / Kebab","about.f2l":"Cuina","about.f3v":"13:00–23:30","about.f3l":"Horari aprox.","about.f4v":"€","about.f4l":"Rang de preu",
+ "signature.kicker":"Recomanat per la casa","signature.badge":"El més demanat","signature.title":"Durum Especial BABA","signature.perperson":"Ració individual",
+ "signature.desc":"El nostre plat insígnia: doble de carn a la brasa (pollastre i vedella), formatge fos i patates, embolicat en pa de pita acabat de fer amb la salsa secreta de la casa. El durum més demanat — i el més gran — de BABA.",
+ "signature.tag1":"A la brasa de carbó","signature.tag2":"Doble de carn","signature.tag3":"Amb patates i formatge","signature.cta":"Reservar i tastar-lo",
+ "menu.kicker":"La carta","menu.title":"El nostre menú","menu.subtitle":"Durum, brasa i guisats de cullera a l'estil turc-àrab. Preus en euros, IVA inclòs.",
+ "menu.tab_durum":"Durum","menu.tab_especiales":"Durum Especials","menu.tab_plancha":"A la Planxa","menu.tab_guisos":"Guisats","menu.tab_merienda":"Berenar Fresc","menu.tab_pasta":"Pasta",
+ "menu.note":"Preus orientatius, poden variar. Consulta la carta actualitzada al local.",
+ "flag.veg":"Vegà","flag.veget":"Vegetarià","flag.popular":"Més demanat",
+ "d.durumpollo.n":"Durum de Pollastre","d.durumpollo.d":"Pollastre marinat a la brasa, enciam, tomàquet, ceba i salsa de la casa.",
+ "d.durumternera.n":"Durum de Vedella","d.durumternera.d":"Vedella a la brasa, cogombrets, tomàquet i salsa d'all.",
+ "d.durummixto.n":"Durum Mixt","d.durummixto.d":"Pollastre i vedella, amanida i salsa especial BABA.",
+ "d.durumfalafel.n":"Durum Falafel","d.durumfalafel.d":"Falafel casolà, hummus, amanida i salsa de tahina.",
+ "d.durumespecial.n":"Durum Especial BABA","d.durumespecial.d":"Doble de carn, formatge fos i patates, amb la salsa secreta de la casa.",
+ "d.durumpicante.n":"Durum Especial Picant","d.durumpicante.d":"Vedella, pebrots, ceba caramel·litzada i salsa picant de la casa.",
+ "d.mixtoplancha.n":"Mixt a la Planxa BABA","d.mixtoplancha.d":"Pollastre, vedella i kofta a la brasa, amb arròs, amanida i pa.",
+ "d.terneraplancha.n":"Vedella a la Planxa","d.terneraplancha.d":"Vedella a la graella amb arròs, amanida i pa acabat de fer.",
+ "d.polloplancha.n":"Pollastre a la Planxa","d.polloplancha.d":"Pit de pollastre a la brasa amb arròs, amanida i pa.",
+ "d.koftaplancha.n":"Kofta a la Planxa","d.koftaplancha.d":"Mandonguilles de xai especiades, amb arròs i salsa de tomàquet.",
+ "d.guisoternera.n":"Guisat de Vedella BABA","d.guisoternera.d":"Vedella estofada a foc lent en salsa de tomàquet i espècies, amb pa.",
+ "d.tagine.n":"Tagine de Xai","d.tagine.d":"Xai, pastanaga i verdures estofades a l'estil tagine, amb arròs.",
+ "d.garbanzos.n":"Cigrons amb Carn","d.garbanzos.d":"Estofat de cigrons i vedella, plat de cullera amb pa.",
+ "d.bocpollo.n":"Entrepà de Pollastre","d.bocpollo.d":"Pollastre a la planxa, enciam i salsa de la casa en pa cruixent.",
+ "d.miniduru.n":"Mini Durum","d.miniduru.d":"Versió reduïda del nostre durum, ideal per mitja tarda.",
+ "d.patatassalsas.n":"Patates amb Salses","d.patatassalsas.d":"Patates fregides amb salsa d'all, picant i ketchup de la casa.",
+ "d.alitas.n":"Ales de Pollastre (6 uds)","d.alitas.d":"Ales marinades a la brasa, amb salsa a triar.",
+ "d.nuggets.n":"Nuggets amb Patates","d.nuggets.d":"Nuggets de pollastre casolans amb patates fregides.",
+ "d.falafelbox.n":"Falafel Box","d.falafelbox.d":"Falafel, amanida, salsa de tahina i pa de pita.",
+ "d.pastababa.n":"Pasta BABA","d.pastababa.d":"Pasta cremosa amb vedella a la brasa, tomàquet sec i espècies.",
+ "d.pastabolo.n":"Pasta Bolonyesa","d.pastabolo.d":"Salsa de carn tradicional amb parmesà.",
+ "d.pastaveg.n":"Pasta Vegetal","d.pastaveg.d":"Pasta amb verdures saltejades i pesto d'alfàbrega.",
+ "reviews.kicker":"Ressenyes","reviews.title":"El que diuen els nostres comensals","reviews.based_on":"Basat en ressenyes de Google",
+ "review1.q":"\"El Durum Especial és una passada — carn sucosíssima i la salsa de la casa, d'un altre nivell. Hi tornarem segur.\"","review1.a":"Marta","review1.r":"Google Reviews",
+ "review2.q":"\"Lloc amb molt encant a Sant Andreu. El servei és ràpid i el durum, el millor que he tastat a Barcelona.\"","review2.a":"Jordi","review2.r":"Google Reviews",
+ "review3.q":"\"Vam anar a dinar i ens van atendre genial. El plat mixt a la planxa és una passada de generós.\"","review3.a":"Laia","review3.r":"Google Reviews",
+ "reviews.cta_view":"Veure-les totes a Google","reviews.cta_write":"Escriure una ressenya →",
+ "reserve.kicker":"Reserves","reserve.title":"Reserva la teva taula","reserve.subtitle":"Omple el formulari i et confirmem per WhatsApp, o truca'ns directament.",
+ "form.name":"Nom","form.phone":"Telèfon","form.date":"Data","form.time":"Hora","form.guests":"Comensals","form.notes":"Notes (opcional)",
+ "form.submit":"Enviar per WhatsApp","form.note":"S'obrirà WhatsApp amb la teva sol·licitud llesta per enviar.","form.or":"o contacta'ns directament","form.call":"Trucar","form.email":"Email",
+ "hours.title":"Horari","hours.d1":"Dimarts – Divendres","hours.d2":"Dissabte – Diumenge","hours.d3":"Dilluns","hours.closed":"Tancat","hours.d3full":"Dilluns: Tancat",
+ "location.title":"Com arribar-hi","location.directions":"Com arribar-hi →",
+ "footer.tagline":"Durum, kebab i brasa turca-àrab al cor de Sant Andreu, Barcelona.","footer.explore":"Explora","footer.contact":"Contacte","footer.rights":"Tots els drets reservats.","footer.top":"↑ Tornar amunt",
+ "mobile.call":"Trucar","mobile.book":"Reservar taula"
+},
+en:{
+ "top.address":"Carrer de Modest Urgell 7, Barcelona",
+ "brand.tagline":"Turkish Grill & Durum",
+ "nav.about":"About","nav.signature":"Signature dish","nav.menu":"Menu","nav.reviews":"Reviews","nav.contact":"Contact","nav.book":"Book a table",
+ "hero.badge":"4.8 on Google · Sant Andreu, Barcelona","hero.tagline":"Durum, charcoal grilling and Turkish-Arab flavors, in the heart of Barcelona.",
+ "hero.cta_book":"Book a table","hero.cta_menu":"View menu","hero.since":"Barcelona",
+ "hero.meta1_val":"100% Halal","hero.meta1_label":"Ingredients","hero.meta2_val":"Tue–Sun","hero.meta2_label":"Open","hero.meta3_val":"Terrace","hero.meta3_label":"Available",
+ "about.kicker":"Our story","about.title":"Turkish-Arab grill in Sant Andreu",
+ "about.p1":"At BABA we make kebab and durum the way it's done in Turkey: marinated meat, real charcoal fire and fresh-baked bread. Every dish comes out fast, generous, and with the hospitality behind our name — \"baba\", a father's warmth for his table.",
+ "about.p2":"From the everyday durum to our grilled plates and spoon-worthy stews, everything is made fresh to order — never a chain formula.",
+ "about.f1v":"Sant Andreu, BCN","about.f1l":"Location","about.f2v":"Turkish / Arab / Kebab","about.f2l":"Cuisine","about.f3v":"1pm–11:30pm","about.f3l":"Approx. hours","about.f4v":"€","about.f4l":"Price range",
+ "signature.kicker":"House recommendation","signature.badge":"Most popular","signature.title":"BABA Special Durum","signature.perperson":"Single portion",
+ "signature.desc":"Our signature dish: double charcoal-grilled meat (chicken and beef), melted cheese and fries, wrapped in fresh-baked pita with the house's secret sauce. BABA's most-ordered — and biggest — durum.",
+ "signature.tag1":"Charcoal grilled","signature.tag2":"Double meat","signature.tag3":"With fries & cheese","signature.cta":"Reserve & try it",
+ "menu.kicker":"The menu","menu.title":"Our menu","menu.subtitle":"Durum, grilled plates and hearty stews, Turkish-Arab style. Prices in euros, VAT included.",
+ "menu.tab_durum":"Durum","menu.tab_especiales":"Special Durums","menu.tab_plancha":"Grilled Plates","menu.tab_guisos":"Stews","menu.tab_merienda":"Light Bites","menu.tab_pasta":"Pasta",
+ "menu.note":"Prices shown are approximate and may vary. Check the updated menu in-store.",
+ "flag.veg":"Vegan","flag.veget":"Vegetarian","flag.popular":"Most popular",
+ "d.durumpollo.n":"Chicken Durum","d.durumpollo.d":"Charcoal-grilled marinated chicken, lettuce, tomato, onion and house sauce.",
+ "d.durumternera.n":"Beef Durum","d.durumternera.d":"Charcoal-grilled beef, pickles, tomato and garlic sauce.",
+ "d.durummixto.n":"Mixed Durum","d.durummixto.d":"Chicken and beef, salad and special BABA sauce.",
+ "d.durumfalafel.n":"Falafel Durum","d.durumfalafel.d":"Homemade falafel, hummus, salad and tahini sauce.",
+ "d.durumespecial.n":"BABA Special Durum","d.durumespecial.d":"Double meat, melted cheese and fries, with the house's secret sauce.",
+ "d.durumpicante.n":"Spicy Special Durum","d.durumpicante.d":"Beef, peppers, caramelized onion and house hot sauce.",
+ "d.mixtoplancha.n":"BABA Mixed Grill Plate","d.mixtoplancha.d":"Charcoal-grilled chicken, beef and kofta, with rice, salad and bread.",
+ "d.terneraplancha.n":"Grilled Beef Plate","d.terneraplancha.d":"Grilled beef with rice, salad and fresh bread.",
+ "d.polloplancha.n":"Grilled Chicken Plate","d.polloplancha.d":"Charcoal-grilled chicken breast with rice, salad and bread.",
+ "d.koftaplancha.n":"Grilled Kofta Plate","d.koftaplancha.d":"Spiced lamb meatballs, with rice and tomato sauce.",
+ "d.guisoternera.n":"BABA Beef Stew","d.guisoternera.d":"Slow-cooked beef in tomato and spice sauce, with bread.",
+ "d.tagine.n":"Lamb Tagine","d.tagine.d":"Lamb, carrot and vegetables stewed tagine-style, with rice.",
+ "d.garbanzos.n":"Chickpea & Meat Stew","d.garbanzos.d":"Chickpea and beef stew, a hearty spoon dish with bread.",
+ "d.bocpollo.n":"Chicken Sandwich","d.bocpollo.d":"Grilled chicken, lettuce and house sauce on crusty bread.",
+ "d.miniduru.n":"Mini Durum","d.miniduru.d":"A smaller version of our durum, perfect for a light bite.",
+ "d.patatassalsas.n":"Fries with Sauces","d.patatassalsas.d":"French fries with garlic, spicy and house ketchup sauces.",
+ "d.alitas.n":"Chicken Wings (6 pcs)","d.alitas.d":"Charcoal-grilled marinated wings, choice of sauce.",
+ "d.nuggets.n":"Nuggets & Fries","d.nuggets.d":"Homemade chicken nuggets with French fries.",
+ "d.falafelbox.n":"Falafel Box","d.falafelbox.d":"Falafel, salad, tahini sauce and pita bread.",
+ "d.pastababa.n":"Pasta BABA","d.pastababa.d":"Creamy pasta with grilled beef, sun-dried tomato and spices.",
+ "d.pastabolo.n":"Pasta Bolognese","d.pastabolo.d":"Traditional meat sauce with parmesan.",
+ "d.pastaveg.n":"Vegetable Pasta","d.pastaveg.d":"Pasta with sautéed vegetables and basil pesto.",
+ "reviews.kicker":"Reviews","reviews.title":"What our guests say","reviews.based_on":"Based on Google reviews",
+ "review1.q":"\"The Special Durum is amazing — incredibly juicy meat and the house sauce is next level. We'll definitely be back.\"","review1.a":"Marta","review1.r":"Google Reviews",
+ "review2.q":"\"Such a charming spot in Sant Andreu. Fast service and the best durum I've had in Barcelona.\"","review2.a":"Jordi","review2.r":"Google Reviews",
+ "review3.q":"\"We came for lunch and were treated wonderfully. The mixed grill plate is generous and delicious.\"","review3.a":"Laia","review3.r":"Google Reviews",
+ "reviews.cta_view":"See all on Google","reviews.cta_write":"Write a review →",
+ "reserve.kicker":"Reservations","reserve.title":"Book your table","reserve.subtitle":"Fill in the form and we'll confirm on WhatsApp, or call us directly.",
+ "form.name":"Name","form.phone":"Phone","form.date":"Date","form.time":"Time","form.guests":"Guests","form.notes":"Notes (optional)",
+ "form.submit":"Send via WhatsApp","form.note":"WhatsApp will open with your request ready to send.","form.or":"or contact us directly","form.call":"Call","form.email":"Email",
+ "hours.title":"Hours","hours.d1":"Tuesday – Friday","hours.d2":"Saturday – Sunday","hours.d3":"Monday","hours.closed":"Closed","hours.d3full":"Monday: Closed",
+ "location.title":"Getting here","location.directions":"Get directions →",
+ "footer.tagline":"Durum, kebab and Turkish-Arab grill in the heart of Sant Andreu, Barcelona.","footer.explore":"Explore","footer.contact":"Contact","footer.rights":"All rights reserved.","footer.top":"↑ Back to top",
+ "mobile.call":"Call","mobile.book":"Book a table"
+}
+};
+
+function applyLanguage(lang){
+  var dict = translations[lang] || translations.es;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var key = el.getAttribute("data-i18n");
+    if(dict[key] !== undefined) el.textContent = dict[key];
+  });
+  document.documentElement.lang = lang;
+  document.documentElement.setAttribute("data-lang", lang);
+  document.querySelectorAll("[data-lang-btn]").forEach(function(btn){
+    btn.classList.toggle("active", btn.getAttribute("data-lang-btn") === lang);
+  });
+  try{ localStorage.setItem("baba-lang", lang); }catch(e){}
+}
+
+var savedLang = "es";
+try{ savedLang = localStorage.getItem("baba-lang") || "es"; }catch(e){}
+applyLanguage(savedLang);
+
+document.querySelectorAll("[data-lang-btn]").forEach(function(btn){
+  btn.addEventListener("click", function(){ applyLanguage(btn.getAttribute("data-lang-btn")); });
+});
+
+/* ---------------- Mobile drawer ---------------- */
+var burger = document.getElementById("burgerBtn");
+var drawer = document.getElementById("drawer");
+function closeDrawer(){ drawer.classList.remove("open"); burger.classList.remove("open"); burger.setAttribute("aria-expanded","false"); }
+burger.addEventListener("click", function(){
+  var open = drawer.classList.toggle("open");
+  burger.classList.toggle("open", open);
+  burger.setAttribute("aria-expanded", open ? "true":"false");
+});
+drawer.addEventListener("click", function(e){ if(e.target === drawer) closeDrawer(); });
+document.querySelectorAll("[data-drawer-link]").forEach(function(a){ a.addEventListener("click", closeDrawer); });
+
+/* ---------------- Header shrink on scroll ---------------- */
+var header = document.getElementById("siteHeader");
+window.addEventListener("scroll", function(){
+  header.style.boxShadow = window.scrollY > 12 ? "0 8px 24px -12px rgba(0,0,0,.4)" : "none";
+}, {passive:true});
+
+/* ---------------- Scroll reveal ---------------- */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+}, {threshold:.15});
+document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+/* ---------------- Menu tabs ---------------- */
+var tabs = document.querySelectorAll("#menuTabs button");
+var panels = document.querySelectorAll(".menu-panel");
+tabs.forEach(function(btn){
+  btn.addEventListener("click", function(){
+    tabs.forEach(function(b){ b.classList.remove("active"); });
+    panels.forEach(function(p){ p.classList.remove("active"); });
+    btn.classList.add("active");
+    document.querySelector('.menu-panel[data-panel="'+btn.getAttribute("data-tab")+'"]').classList.add("active");
+  });
+});
+
+/* ---------------- 3D tilt (hero + signature card) ---------------- */
+var canHover = window.matchMedia("(hover:hover)").matches;
+var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(canHover && !reduceMotion){
+  var sig = document.getElementById("sigTilt");
+  var sigWrap = sig ? sig.closest(".sig-card") : null;
+  if(sigWrap){
+    sigWrap.addEventListener("mousemove", function(e){
+      var r = sigWrap.getBoundingClientRect();
+      var px = (e.clientX - r.left)/r.width - .5;
+      var py = (e.clientY - r.top)/r.height - .5;
+      sig.style.transform = "rotateY("+(px*10)+"deg) rotateX("+(py*-10)+"deg) translateZ(10px)";
+    });
+    sigWrap.addEventListener("mouseleave", function(){ sig.style.transform = "rotateY(0) rotateX(0)"; });
+  }
+}
+
+/* ---------------- Reservation form -> WhatsApp ---------------- */
+var WHATSAPP_NUMBER = "34933000000"; /* EDIT ME: replace with the restaurant's real WhatsApp number */
+var form = document.getElementById("reserveForm");
+var note = document.getElementById("formNote");
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+  var f = new FormData(form);
+  var lang = document.documentElement.getAttribute("data-lang") || "es";
+  var labels = {
+    es:{h:"Hola BABA, quiero reservar mesa:",n:"Nombre",p:"Teléfono",d:"Fecha",t:"Hora",g:"Comensales",no:"Notas"},
+    ca:{h:"Hola BABA, vull reservar taula:",n:"Nom",p:"Telèfon",d:"Data",t:"Hora",g:"Comensals",no:"Notes"},
+    en:{h:"Hi BABA, I'd like to book a table:",n:"Name",p:"Phone",d:"Date",t:"Time",g:"Guests",no:"Notes"}
+  }[lang];
+  var msg = labels.h+"\n"
+    + labels.n+": "+f.get("name")+"\n"
+    + labels.p+": "+f.get("phone")+"\n"
+    + labels.d+": "+f.get("date")+"\n"
+    + labels.t+": "+f.get("time")+"\n"
+    + labels.g+": "+f.get("guests")+"\n"
+    + (f.get("notes") ? labels.no+": "+f.get("notes") : "");
+  var url = "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg);
+  note.classList.add("show");
+  window.open(url, "_blank", "noopener");
+});
+
+/* ---------------- Footer year ---------------- */
+document.getElementById("year").textContent = new Date().getFullYear();
+
+})();
+</script>
+</body>
+</html>
